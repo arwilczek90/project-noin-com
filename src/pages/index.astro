@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import logoRed from '@arwilczek90/tanuki/assets/logo-red.png';
+---
+
+<BaseLayout>
+  <main>
+    <section class="pn-hero tk-scanlines">
+      <Image src={logoRed} alt="AkaiCon" class="pn-logo" />
+
+      <span class="tk-badge tk-badge--gold">DOMAIN NOTICE</span>
+
+      <h1 class="t-h1 pn-title">THIS DOMAIN BELONGS TO AKAICON</h1>
+
+      <p class="t-body pn-lede">
+        You've landed on <strong>project-noin.com</strong> — one of ours. We're AkaiCon, a
+        fan-run convention. The main event lives over at akaicon.com, so head there for
+        tickets, schedules, and everything else. Scroll on for a bit of our story.
+      </p>
+
+      <a class="tk-btn tk-btn--primary tk-btn--lg" href="https://akaicon.com" rel="noopener">
+        VISIT AKAICON.COM
+      </a>
+    </section>
+
+    <section class="pn-section" id="history">
+      <div class="pn-section__inner">
+        <h2 class="t-h2">THE HISTORY</h2>
+
+        {/* TODO(akaicon): replace this placeholder copy with the real story of this domain / AkaiCon. */}
+        <div class="tk-card pn-history">
+          <p class="t-body">
+            This is where the history goes. Write a few paragraphs about how this domain came
+            to be, what it's meant for, and the story behind the AkaiCon name.
+          </p>
+          <p class="t-body">
+            Replace this placeholder text whenever you're ready — the styling will carry over.
+          </p>
+        </div>
+
+        {/*
+          TODO(akaicon): drop history images into /public/history/ and swap the figures below
+          for real ones, e.g.:
+            <figure class="pn-shot"><img src="/history/2014-first-con.jpg" alt="The first AkaiCon, 2014" /></figure>
+        */}
+        <div class="pn-gallery">
+          <figure class="pn-shot"><figcaption class="t-label">IMAGE 1</figcaption></figure>
+          <figure class="pn-shot"><figcaption class="t-label">IMAGE 2</figcaption></figure>
+          <figure class="pn-shot"><figcaption class="t-label">IMAGE 3</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pn-footer">
+    <p class="t-sm">
+      project-noin.com is owned &amp; operated by AkaiCon ·
+      <a href="https://akaicon.com" rel="noopener">akaicon.com</a>
+    </p>
+  </footer>
+</BaseLayout>

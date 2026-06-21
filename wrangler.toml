@@ -1,0 +1,6 @@
+# Cloudflare Pages config. Deployment is set up via the CF dashboard Git integration
+# (see README.md), but this file enables local preview (`npx wrangler pages dev dist`)
+# and manual deploys (`npx wrangler pages deploy dist`).
+name = "project-noin-com"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-06-21"

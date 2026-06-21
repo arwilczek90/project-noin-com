@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'AkaiCon · project-noin.com',
+  description =
+    'project-noin.com is owned and operated by AkaiCon. Visit akaicon.com for the convention.',
+} = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!--
+      Tanuki "auto" theme follows the OS via a data-scheme-pref attribute
+      (its dark rule is :root[data-theme="auto"][data-scheme-pref="dark"], with no
+      prefers-color-scheme fallback). Run inline before paint to avoid a flash.
+    -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          root.dataset.schemePref = mq.matches ? 'dark' : 'light';
+        };
+        apply();
+        mq.addEventListener('change', apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="pn-page tk-halftone">
+      <slot />
+    </div>
+  </body>
+</html>

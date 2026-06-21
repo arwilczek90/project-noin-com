@@ -1,0 +1,17 @@
+{
+  "name": "project-noin-com",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AkaiCon-branded holding page for project-noin.com (Astro + Tanuki, deployed on Cloudflare Pages)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@arwilczek90/tanuki": "^0.6.0",
+    "astro": "^5.0.0"
+  }
+}

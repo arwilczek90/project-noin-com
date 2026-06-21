@@ -1,0 +1,135 @@
+/* Tanuki design system — tokens, base reset/typography, and component classes.
+   Pulls in the Google Fonts @import internally, so no extra font wiring is needed. */
+@import '@arwilczek90/tanuki/tanuki.css';
+
+/* ============================================================
+   PAGE SCAFFOLD
+   ============================================================ */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+.pn-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* main grows so the footer sits at the bottom on short pages */
+.pn-page > main {
+  flex: 1 0 auto;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.pn-hero {
+  position: relative; /* contains the .tk-scanlines ::after layer */
+  --scanline-opacity: 0.28; /* dial Tanuki's CRT scanlines way down from the default 0.6 */
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s-5);
+  padding: var(--s-9) var(--s-5) var(--s-8);
+}
+
+.pn-logo {
+  width: min(220px, 56vw);
+  height: auto;
+  filter: drop-shadow(4px 4px 0 var(--sumi-900));
+}
+
+.pn-title {
+  margin: 0;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.pn-lede {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--fg-muted);
+}
+
+.pn-lede strong {
+  color: var(--fg);
+}
+
+/* ============================================================
+   HISTORY SECTION
+   ============================================================ */
+.pn-section {
+  padding: var(--s-8) var(--s-5) var(--s-9);
+}
+
+.pn-section__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.pn-section h2 {
+  margin: 0;
+}
+
+.pn-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.pn-history p {
+  margin: 0;
+}
+
+/* image placeholders — swap for real <img> later (see index.astro comments) */
+.pn-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-5);
+}
+
+.pn-shot {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--cream-300);
+  border-radius: var(--r-4);
+  background: var(--bg-alt);
+  color: var(--fg-subtle);
+}
+
+.pn-shot figcaption {
+  color: var(--fg-subtle);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.pn-footer {
+  flex-shrink: 0;
+  border-top: 2px solid var(--cream-300);
+  padding: var(--s-5);
+  text-align: center;
+  color: var(--fg-muted);
+}
+
+.pn-footer a {
+  color: var(--accent);
+  font-weight: 600;
+}
