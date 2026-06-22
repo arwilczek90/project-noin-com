@@ -62,7 +62,7 @@ npm run preview      # serve the production build locally
    - **Build output directory:** `dist`
 4. **Environment variables** (set for both **Production** and **Preview**):
    - `NODE_AUTH_TOKEN` = a GitHub PAT with `read:packages` (so the build can install Tanuki)
-   - `NODE_VERSION` = `20`
+   - `NODE_VERSION` = `24`
 5. Save and deploy. The first build will fail loudly if `NODE_AUTH_TOKEN` is missing.
 6. After the first successful deploy, add the custom domain **project-noin.com** under the
    Pages project's **Custom domains** tab.
